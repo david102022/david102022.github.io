@@ -1,0 +1,820 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibrantSip — Sip the nature.</title>
+<meta name="description" content="Discover VibrantSip. Sip the nature. A fresh perspective on drinks.">
+
+<style>
+:root {
+    --red: #f45b63;
+    --green: #20a64b;
+    --yellow: #f5dc45;
+    --dark: #101510;
+    --light: #fffdf5;
+    --muted: #777d72;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.announcement {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 11px 15px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+header {
+    width: 100%;
+    padding: 20px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,253,245,.96);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #eae9df;
+}
+
+.logo {
+    width: 190px;
+    max-height: 65px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+nav a {
+    font-size: 13px;
+    font-weight: 700;
+    transition: color .2s;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+.nav-contact {
+    background: var(--dark);
+    color: white;
+    padding: 13px 22px;
+    border-radius: 30px;
+}
+
+.nav-contact:hover {
+    background: var(--green);
+    color: white;
+}
+
+.menu-button {
+    display: none;
+    border: 0;
+    background: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 690px;
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: #f5e96a;
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(65px, 9vw, 125px);
+    line-height: .88;
+    letter-spacing: -7px;
+    font-weight: 900;
+    max-width: 750px;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero-description {
+    max-width: 420px;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-top: 30px;
+    color: #33392d;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.primary-button {
+    display: inline-block;
+    background: var(--dark);
+    color: white;
+    padding: 17px 28px;
+    border-radius: 35px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .25s;
+}
+
+.primary-button:hover {
+    background: var(--green);
+    transform: translateY(-3px);
+}
+
+.text-link {
+    font-size: 13px;
+    font-weight: 800;
+    border-bottom: 2px solid var(--dark);
+    padding-bottom: 5px;
+}
+
+.hero-decoration {
+    position: absolute;
+    right: -100px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 570px;
+    height: 570px;
+    border-radius: 50%;
+    background: var(--green);
+    opacity: .95;
+}
+
+.hero-decoration::before {
+    content: "";
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    background: var(--red);
+    border-radius: 50%;
+    left: -100px;
+    top: 90px;
+}
+
+.hero-decoration::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    background: var(--yellow);
+    border-radius: 50%;
+    left: 80px;
+    top: -40px;
+}
+
+.marquee {
+    overflow: hidden;
+    background: var(--dark);
+    color: white;
+    padding: 22px 0;
+    white-space: nowrap;
+}
+
+.marquee-track {
+    display: inline-block;
+    animation: move 25s linear infinite;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.marquee-track span {
+    margin: 0 35px;
+    color: var(--yellow);
+}
+
+@keyframes move {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+section {
+    padding: 110px 8%;
+}
+
+.section-label {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+    align-items: center;
+}
+
+.about h2 {
+    font-size: clamp(40px, 5vw, 66px);
+    line-height: 1;
+    letter-spacing: -3px;
+}
+
+.about h2 span {
+    color: var(--red);
+}
+
+.about-text {
+    font-size: 17px;
+    line-height: 1.9;
+    color: #62675e;
+}
+
+.about-text p + p {
+    margin-top: 20px;
+}
+
+.values {
+    background: #edf2e8;
+}
+
+.values-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 65px;
+}
+
+.values-heading h2 {
+    font-size: clamp(40px, 5vw, 65px);
+    letter-spacing: -3px;
+    line-height: 1;
+}
+
+.values-heading p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+.value-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.value-card {
+    background: white;
+    border-radius: 18px;
+    padding: 38px 30px;
+    min-height: 245px;
+    transition: transform .3s;
+}
+
+.value-card:hover {
+    transform: translateY(-8px);
+}
+
+.value-number {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--green);
+    letter-spacing: 2px;
+}
+
+.value-card h3 {
+    font-size: 25px;
+    margin: 35px 0 13px;
+}
+
+.value-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.drinks {
+    background: var(--dark);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.drinks-inner {
+    max-width: 900px;
+    position: relative;
+    z-index: 2;
+}
+
+.drinks h2 {
+    font-size: clamp(45px, 7vw, 85px);
+    letter-spacing: -4px;
+    line-height: .95;
+}
+
+.drinks h2 span {
+    color: var(--yellow);
+}
+
+.drinks p {
+    max-width: 530px;
+    color: #c3c9bd;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-top: 27px;
+}
+
+.drinks-decoration {
+    position: absolute;
+    right: -120px;
+    bottom: -240px;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: var(--green);
+    opacity: .8;
+}
+
+.story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.story-graphic {
+    min-height: 390px;
+    border-radius: 22px;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.story-graphic::before,
+.story-graphic::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+}
+
+.story-graphic::before {
+    width: 290px;
+    height: 290px;
+    background: var(--yellow);
+    top: -70px;
+    right: -60px;
+}
+
+.story-graphic::after {
+    width: 210px;
+    height: 210px;
+    background: var(--green);
+    bottom: -60px;
+    left: -40px;
+}
+
+.story-graphic strong {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(45px, 7vw, 80px);
+    letter-spacing: -5px;
+    color: white;
+    text-align: center;
+}
+
+.story-content h2 {
+    font-size: clamp(40px, 5vw, 62px);
+    line-height: 1;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.story-content p {
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.contact {
+    background: var(--yellow);
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: clamp(45px, 7vw, 85px);
+    letter-spacing: -5px;
+    line-height: .95;
+}
+
+.contact p {
+    margin: 25px auto;
+    max-width: 500px;
+    line-height: 1.8;
+    color: #494a35;
+}
+
+.contact .primary-button {
+    margin-top: 10px;
+}
+
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 60px 8% 25px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    padding-bottom: 45px;
+}
+
+.footer-logo {
+    width: 180px;
+    max-height: 65px;
+    object-fit: contain;
+}
+
+.footer-links {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    font-size: 13px;
+    color: #c7c9c1;
+}
+
+.footer-links a:hover {
+    color: var(--yellow);
+}
+
+.footer-bottom {
+    border-top: 1px solid #343a32;
+    padding-top: 23px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: #92998e;
+    font-size: 12px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 850px) {
+    .hero {
+        min-height: 650px;
+    }
+
+    .hero-decoration {
+        right: -250px;
+        opacity: .45;
+    }
+
+    .about,
+    .story {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .value-grid {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--light);
+        padding: 25px 7%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        border-bottom: 1px solid #eae9df;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .menu-button {
+        display: block;
+    }
+}
+
+@media (max-width: 500px) {
+    header {
+        padding: 16px 6%;
+    }
+
+    .logo {
+        width: 155px;
+    }
+
+    .hero {
+        padding: 85px 7%;
+        min-height: 620px;
+    }
+
+    .hero h1 {
+        letter-spacing: -4px;
+    }
+
+    section {
+        padding: 80px 7%;
+    }
+
+    .contact h2 {
+        letter-spacing: -3px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+    VIBRANTSIP — SIP THE NATURE.
+</div>
+
+<header>
+    <a href="#home">
+        <img class="logo" src="assets/vibrantsip-logo.png" alt="VibrantSip logo">
+    </a>
+
+    <button class="menu-button" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
+
+    <nav id="navigation">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About us</a>
+        <a href="#values" onclick="closeMenu()">Our values</a>
+        <a href="#drinks" onclick="closeMenu()">Drinks</a>
+        <a href="#contact" class="nav-contact" onclick="closeMenu()">Contact</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="eyebrow">A fresh perspective on drinks</div>
+        <h1>Sip the <span>nature.</span></h1>
+        <p class="hero-description">
+            A fresh approach to the world of drinks.
+            Discover the idea behind VibrantSip.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#about" class="primary-button">DISCOVER VIBRANTSIP</a>
+            <a href="#drinks" class="text-link">Explore our world</a>
+        </div>
+    </div>
+
+    <div class="hero-decoration"></div>
+</section>
+
+<div class="marquee">
+    <div class="marquee-track">
+        VIBRANTSIP <span>✦</span> SIP THE NATURE <span>✦</span>
+        A FRESH PERSPECTIVE <span>✦</span> VIBRANTSIP <span>✦</span>
+        SIP THE NATURE <span>✦</span> A FRESH PERSPECTIVE <span>✦</span>
+    </div>
+</div>
+
+<section class="about reveal" id="about">
+    <div>
+        <div class="section-label">01 — About us</div>
+        <h2>A different way to look at <span>drinks.</span></h2>
+    </div>
+
+    <div class="about-text">
+        <p>
+            VibrantSip is a drinks brand built around freshness,
+            creativity and a love for nature.
+        </p>
+        <p>
+            We believe that drinks can be more than just something
+            you enjoy. They can represent a feeling, a moment and
+            a way of life.
+        </p>
+        <p>
+            We are building VibrantSip with a clear vision:
+            creating a brand with its own identity and room to grow.
+        </p>
+    </div>
+</section>
+
+<section class="values reveal" id="values">
+    <div class="values-heading">
+        <div class="section-label">02 — What we believe</div>
+        <h2>Our world. Our values.</h2>
+        <p>
+            The ideas that shape VibrantSip and the direction
+            we want to take as a brand.
+        </p>
+    </div>
+
+    <div class="value-grid">
+        <article class="value-card">
+            <div class="value-number">01 / FRESHNESS</div>
+            <h3>Fresh thinking.</h3>
+            <p>
+                We want to bring a fresh perspective to the world
+                of drinks and create something recognisable.
+            </p>
+        </article>
+
+        <article class="value-card">
+            <div class="value-number">02 / NATURE</div>
+            <h3>Inspired by nature.</h3>
+            <p>
+                Nature is an important part of our identity,
+                our inspiration and our visual world.
+            </p>
+        </article>
+
+        <article class="value-card">
+            <div class="value-number">03 / CREATIVITY</div>
+            <h3>Always evolving.</h3>
+            <p>
+                VibrantSip is a growing brand with ideas,
+                ambition and space for new possibilities.
+            </p>
+        </article>
+    </div>
+</section>
+
+<section class="drinks reveal" id="drinks">
+    <div class="drinks-inner">
+        <div class="section-label" style="color:var(--yellow)">03 — The VibrantSip world</div>
+        <h2>More than just <span>a drink.</span></h2>
+        <p>
+            Our journey starts with tea. But VibrantSip is
+            bigger than one category. We are creating a drinks
+            brand with the freedom to explore new ideas and
+            possibilities over time.
+        </p>
+    </div>
+    <div class="drinks-decoration"></div>
+</section>
+
+<section class="story reveal">
+    <div class="story-graphic">
+        <strong>Vibrant<br>Sip.</strong>
+    </div>
+
+    <div class="story-content">
+        <div class="section-label">04 — Our identity</div>
+        <h2>Made to stand out.</h2>
+        <p>
+            VibrantSip is built around a colourful and recognisable
+            identity. Our red, green, black and yellow colours
+            represent the energy and character of the brand.
+        </p>
+        <p>
+            We want every part of VibrantSip to feel connected:
+            from the brand itself to the experiences we create.
+        </p>
+    </div>
+</section>
+
+<section class="contact reveal" id="contact">
+    <div class="section-label" style="color:var(--dark)">05 — Get in touch</div>
+    <h2>Let's talk.</h2>
+    <p>
+        Have a question, an idea or want to get in touch
+        with VibrantSip? We would love to hear from you.
+    </p>
+    <a class="primary-button" href="mailto:davidrietman-help@outlook.com">
+        CONTACT VIBRANTSIP
+    </a>
+</section>
+
+</main>
+
+<footer>
+    <div class="footer-top">
+        <img class="footer-logo" src="assets/vibrantsip-logo.png" alt="VibrantSip">
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#values">Our values</a>
+            <a href="#drinks">Drinks</a>
+            <a href="mailto:davidrietman-help@outlook.com">Email</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <span>© <span id="year"></span> VibrantSip. All rights reserved.</span>
+        <span>Sip the nature.</span>
+    </div>
+</footer>
+
+<script>
+function toggleMenu() {
+    const nav = document.getElementById("navigation");
+    const button = document.querySelector(".menu-button");
+    nav.classList.toggle("active");
+    button.setAttribute("aria-expanded", nav.classList.contains("active"));
+}
+
+function closeMenu() {
+    document.getElementById("navigation").classList.remove("active");
+    document.querySelector(".menu-button").setAttribute("aria-expanded", "false");
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+</script>
+
+</body>
+  </html>
+  
